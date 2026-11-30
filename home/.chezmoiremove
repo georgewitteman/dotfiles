@@ -1,0 +1,4 @@
+# Startup files these dotfiles used to install, deleted from machines that
+# still have them.
+.bash_profile
+.bashrc
