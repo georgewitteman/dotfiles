@@ -9,7 +9,6 @@ emulate sh -c '. "${HOME}/.shinit"'
 # no prompt_subst), so drawing it costs nothing. See "Prompt Expansion" in
 # `man zshmisc`.
 #
-#   %n@%m in       user@host, only over SSH. Checked once at startup.
 #   %~             current directory, with $HOME shown as ~
 #   at %D{...}     time the prompt was drawn, e.g. 08:28 PM, which is also
 #                  roughly when the previous command finished
@@ -23,9 +22,6 @@ emulate sh -c '. "${HOME}/.shinit"'
 # holds and no otherwise.
 PROMPT='%B%F{cyan}%~%f%b at %B%D{%I:%M %p}%b %(1j.%B%F{magenta}%j job%(2j.s.)%f%b .)%(?..%K{red}%B%F{white} %? %f%b%k )
 %B%(!.%F{red}#.$)%f%b '
-if [[ -n $SSH_CONNECTION ]]; then
-  PROMPT="%B%F{magenta}%n@%m%f%b in $PROMPT"
-fi
 
 # Completion settings are documented in "Completion System" in
 # `man zshcompsys`: https://zsh.sourceforge.io/Doc/Release/Completion-System.html
