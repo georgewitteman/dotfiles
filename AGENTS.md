@@ -26,9 +26,10 @@ hard rules: break one when the value is clearly worth it, and say why.
     Ubuntu, Alpine, and the large `universal` image)
   - Linux servers running various distributions, often without my usual tools
 
-  Don't assume one OS, shell, package manager, or installed tool. The only
-  shell I use interactively is zsh, so shell setup goes in zsh's files. The
-  scripts stick to POSIX `sh`, so any shell can run them.
+  Don't assume one OS, package manager, or installed tool. The only shell I
+  use interactively is zsh, so shell setup goes in zsh's files, and machines
+  without zsh just don't get it. The scripts stick to POSIX `sh`, so any
+  shell can run them.
   System startup files differ too: Ubuntu's `/etc/zsh/zshrc` runs `compinit`,
   and the `universal` image's runs a second `compinit` for nvm. CI covers
   macOS and the codespaces images, to catch anything important breaking.
