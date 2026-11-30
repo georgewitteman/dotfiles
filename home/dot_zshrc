@@ -28,10 +28,10 @@ if [[ -d $HOMEBREW_PREFIX && ! -w $HOMEBREW_PREFIX ]]; then
 fi
 
 # --color=auto colors ls's output only when it goes to a terminal. la lists
-# one file per line with details (-l), including hidden files (-a), with
-# sizes like 4.0K (-h).
+# one file per line with details (-l), including hidden files but not . and
+# .. (-A), with sizes like 4.0K (-h).
 alias ls='ls --color=auto'
-alias la='ls -lah'
+alias la='ls -lAh'
 
 # In VS Code's terminal, edit in VS Code. --wait, so the command that opened
 # the editor waits for the file to be closed. Elsewhere, use vim, unless
