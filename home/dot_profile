@@ -1,11 +1,5 @@
 #!/bin/sh
 
-# `man environ`: Default editor name. Only set when EDITOR is empty (-z) and
-# vim is installed (command -v finds it).
-if [ -z "$EDITOR" ] && command -v vim >/dev/null; then
-  export EDITOR="vim"
-fi
-
 # 1Password's app folder exists whenever 1Password is installed, so this holds
 # in a shell started before 1Password is running.
 if [ -d "${HOME}/Library/Group Containers/2BUA8C4S2C.com.1password" ]; then

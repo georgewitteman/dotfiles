@@ -35,9 +35,12 @@ alias ls='ls --color=auto'
 alias la='ls -lah'
 
 # In VS Code's terminal, edit in VS Code. --wait, so the command that opened
-# the editor waits for the file to be closed.
+# the editor waits for the file to be closed. Elsewhere, use vim, unless
+# EDITOR is already set (-z checks that it's empty).
 if [[ $TERM_PROGRAM == vscode ]] && command -v code &>/dev/null; then
   export EDITOR="code --wait"
+elif [[ -z $EDITOR ]] && command -v vim &>/dev/null; then
+  export EDITOR="vim"
 fi
 
 alias gs='git status'
