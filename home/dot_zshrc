@@ -1,13 +1,12 @@
 #!/usr/bin/env zsh
 
-# Load .profile if no parent shell has, like in a non-login shell started by
-# `docker exec`. .profile adds ~/.scripts to PATH, so it's missing until
-# .profile has run. path is zsh's array version of PATH, and
+# Load .zprofile if no parent shell has, like in a non-login shell started by
+# `docker exec`. .zprofile adds ~/.scripts to PATH, so it's missing until
+# .zprofile has run. path is zsh's array version of PATH, and
 # ${path[(Ie)...]} is the position of an entry exactly matching ..., or 0
-# when there isn't one. .profile is written for sh, so emulate sh -c runs it
-# with zsh's options set to act like sh.
+# when there isn't one.
 if (( ! ${path[(Ie)$HOME/.scripts]} )); then
-  emulate sh -c '. "${HOME}/.profile"'
+  source "${HOME}/.zprofile"
 fi
 
 # A function instead of the script itself, so it runs in this shell and

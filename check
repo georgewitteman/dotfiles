@@ -46,10 +46,8 @@ scripts() {
     esac
   done
 }
-# Those scripts, and .profile.
 cd "$HOME"
-files="$(scripts)
-.profile"
+files="$(scripts)"
 # Lint the installed files and this repo's own scripts in one run each. xargs
 # runs the linter with each word of $files as an argument, after the repo's
 # scripts, which are given as full paths.
