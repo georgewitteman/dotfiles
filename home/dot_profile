@@ -40,4 +40,5 @@ PATH="${HOME}/.scripts:${PATH}"
 PATH="/opt/homebrew/opt/libpq/bin:${PATH}"
 
 # TinyTeX, a small LaTeX distribution that installs into the home folder.
-PATH="${HOME}/Library/TinyTeX/bin/universal-darwin:${PATH}"
+# Added at the end, so its commands never override ones with the same name.
+PATH="${PATH}:${HOME}/Library/TinyTeX/bin/universal-darwin"
