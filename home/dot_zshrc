@@ -16,14 +16,14 @@ emulate sh -c '. "${HOME}/.shinit"'
 #   %(1j.….)       if there's at least 1 job, background or stopped: "%j job",
 #                  plus an "s" when there are 2 or more (%(2j.s.))
 #   %(?..…)        if the last command failed: its exit code, white on red
-#   newline, then  red # if root (%(!.…)), otherwise $, green if the last
-#                  command succeeded and red if it failed (%(?.…))
+#   newline, then  red # if root (%(!.…)), otherwise $, red if the last
+#                  command failed (%(?.…))
 #
 # %B/%b turn bold on/off, %F{color}/%f set/reset the text color, and
 # %K{color}/%k set/reset the background color. %(X.yes.no) shows yes when X
 # holds and no otherwise.
 PROMPT='%B%F{cyan}%~%f%b at %B%F{yellow}%D{%I:%M %p}%f%b %(1j.%B%F{magenta}%j job%(2j.s.)%f%b .)%(?..%K{red}%B%F{white} %? %f%b%k )
-%B%(!.%F{red}#.%(?.%F{green}.%F{red})$)%f%b '
+%B%(!.%F{red}#.%(?..%F{red})$)%f%b '
 if [[ -n $SSH_CONNECTION ]]; then
   PROMPT="%B%F{magenta}%n@%m%f%b in $PROMPT"
 fi
