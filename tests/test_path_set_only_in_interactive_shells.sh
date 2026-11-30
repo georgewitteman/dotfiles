@@ -7,7 +7,7 @@
 # env -i starts the shell with an empty environment, apart from the variables
 # listed.
 run() {
-  env -i PATH="/usr/bin:/bin" HOME="$HOME" "$@" </dev/null
+  env -i PATH="/usr/bin:/bin" HOME="$HOME" "$@"
 }
 
 if ! command -v zsh >/dev/null; then
