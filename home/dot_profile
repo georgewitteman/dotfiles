@@ -26,11 +26,18 @@ if [ -x "/opt/homebrew/bin/brew" ]; then
   eval "$(/opt/homebrew/bin/brew shellenv || true)"
 fi
 
-# Add these even before they exist, so things installed there later work
-# without restarting the terminal. libpq is Homebrew's PostgreSQL client
-# tools, like psql, which Homebrew doesn't add to PATH itself. TinyTeX is a
-# small LaTeX distribution that installs into the home folder.
+# The folders below are added even before they exist, so things installed
+# there later work without restarting the terminal.
+
+# Where tools like pipx install programs for just this user.
 PATH="${HOME}/.local/bin:${PATH}"
+
+# My own scripts.
 PATH="${HOME}/.scripts:${PATH}"
+
+# Homebrew's PostgreSQL client tools, like psql, which Homebrew doesn't add to
+# PATH itself.
 PATH="/opt/homebrew/opt/libpq/bin:${PATH}"
+
+# TinyTeX, a small LaTeX distribution that installs into the home folder.
 PATH="${HOME}/Library/TinyTeX/bin/universal-darwin:${PATH}"
