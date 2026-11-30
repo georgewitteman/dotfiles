@@ -17,9 +17,8 @@ emulate sh -c '. "${HOME}/.shinit"'
 #   %(?..…)        if the last command failed: its exit code, in red
 #   newline, then  red # if root (%(!.…)), otherwise $
 #
-# %B/%b turn bold on/off, %F{color}/%f set/reset the text color, and
-# %K{color}/%k set/reset the background color. %(X.yes.no) shows yes when X
-# holds and no otherwise.
+# %B/%b turn bold on/off, and %F{color}/%f set/reset the text color.
+# %(X.yes.no) shows yes when X holds and no otherwise.
 PROMPT='%B%F{cyan}%~%f%b at %B%D{%I:%M %p}%b %(1j.%F{magenta}jobs: %j%f .)%(?..%F{red}%?%f )
 %B%(!.%F{red}#.$)%f%b '
 
