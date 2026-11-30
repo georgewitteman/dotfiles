@@ -1,10 +1,5 @@
 #!/bin/sh
 
-# Interactive sh shells read the file named in ENV, so they get the same
-# aliases and functions as bash and zsh. A set ENV also shows that this file
-# has run.
-export ENV="${HOME}/.shinit"
-
 # `man environ`: Default editor name. Only set when EDITOR is empty (-z) and
 # vim is installed (command -v finds it).
 if [ -z "$EDITOR" ] && command -v vim >/dev/null; then

@@ -26,9 +26,10 @@ hard rules: break one when the value is clearly worth it, and say why.
     Ubuntu, Alpine, and the large `universal` image)
   - Linux servers running various distributions, often without my usual tools
 
-  Don't assume one OS, shell, package manager, or installed tool. Shell setup
-  should work well in bash, zsh, and plain POSIX `sh`. Files read by more than
-  one shell must stick to POSIX `sh` (zsh loads them with `emulate sh -c`).
+  Don't assume one OS, shell, package manager, or installed tool. The only
+  interactive shell I use is zsh, so interactive setup goes in zsh's files.
+  `.profile` and the scripts stick to POSIX `sh`, so any shell can run them
+  (zsh loads `.profile` with `emulate sh -c`).
   System startup files differ too: Ubuntu's `/etc/zsh/zshrc` runs `compinit`,
   and the `universal` image's runs a second `compinit` for nvm. CI covers
   macOS and the codespaces images, to catch anything important breaking.

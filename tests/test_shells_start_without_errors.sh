@@ -2,12 +2,11 @@
 
 . "tests/setup.sh"
 
-# Interactive, and interactive login (what terminals usually start). sh only
-# reads .shinit in a login shell, after .profile sets ENV.
+# Interactive, and interactive login (what terminals usually start).
 # -i makes the shell interactive, -l a login shell, and -c runs the command
 # after the flags. ${...% *} is the part before the space, and ${...#* } the
 # part after it.
-for shell_and_flags in "zsh -ic" "zsh -lic" "sh -lic"; do
+for shell_and_flags in "zsh -ic" "zsh -lic"; do
   sh="${shell_and_flags% *}"
   flags="${shell_and_flags#* }"
   if ! command -v "$sh" >/dev/null; then

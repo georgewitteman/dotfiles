@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 
-# .profile is shared with bash and sh, so run it with sh's rules. emulate sh -c
-# runs the command with zsh's options set to act like sh, just for that
+# .profile is written for sh, so other login shells can use it too.
+# emulate sh -c runs it with zsh's options set to act like sh, just for that
 # command.
 emulate sh -c '. "${HOME}/.profile"'
