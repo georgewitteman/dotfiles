@@ -1,13 +1,30 @@
 #!/usr/bin/env zsh
 
-# Load .zprofile if no parent shell has, like in a non-login shell started by
-# `docker exec`. .zprofile adds ~/.scripts to PATH, so it's missing until
-# .zprofile has run. path is zsh's array version of PATH, and
-# ${path[(Ie)...]} is the position of an entry exactly matching ..., or 0
-# when there isn't one.
-if (( ! ${path[(Ie)$HOME/.scripts]} )); then
-  source "${HOME}/.zprofile"
+# brew shellenv prints the commands that add Homebrew to PATH and set its
+# other variables, and eval runs them in this shell. -x checks that brew
+# exists and can be run.
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv || true)"
 fi
+
+# The folders below are added even before they exist, so things installed
+# there later work without restarting the terminal. path is zsh's array
+# version of PATH, so path=(dir $path) adds dir at the front, and
+# path+=dir at the end.
+
+# Where tools like pipx install programs for just this user.
+path=("${HOME}/.local/bin" $path)
+
+# My own scripts.
+path=("${HOME}/.scripts" $path)
+
+# Homebrew's PostgreSQL client tools, like psql, which Homebrew doesn't add to
+# PATH itself.
+path=(/opt/homebrew/opt/libpq/bin $path)
+
+# TinyTeX, a small LaTeX distribution that installs into the home folder.
+# Added at the end, so its commands never override ones with the same name.
+path+="${HOME}/Library/TinyTeX/bin/universal-darwin"
 
 # A function instead of the script itself, so it runs in this shell and
 # commands like `echo_run cd` affect it. Sourcing a file inside a function
@@ -77,13 +94,13 @@ dotfiles() {
 #   %(1j.….)       if there's at least 1 job, background or stopped:
 #                  "jobs: %j"
 #   %(?..…)        if the last command failed: "exit: %?", in red
-#   newline, then  red # if root (%(!.…)), otherwise $
+#   newline, then  %#, which is # if root and % otherwise, in bold
 #
 # %B/%b turn bold on/off, and %F{color}/%f set/reset the text color. Color 8
 # is bright black, which terminal themes show as gray.
 # %(X.yes.no) shows yes when X holds and no otherwise.
 PROMPT='%F{8}%D{%L:%M %p}%f %B%F{cyan}%~%f%b %(1j.%F{magenta}jobs: %j%f .)%(?..%F{red}exit: %?%f )
-%(!.%F{red}#.$)%f '
+%B%#%b '
 
 # Completion settings are documented in "Completion System" in
 # `man zshcompsys`: https://zsh.sourceforge.io/Doc/Release/Completion-System.html
