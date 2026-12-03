@@ -70,9 +70,9 @@ dotfiles() {
 # no prompt_subst), so drawing it costs nothing. See "Prompt Expansion" in
 # `man zshmisc`.
 #
-#   %~             current directory, with $HOME shown as ~, in bold
-#   at %D{...}     time the prompt was drawn, e.g. 08:28 PM, which is also
+#   %D{...}        time the prompt was drawn, e.g. 08:28 PM, which is also
 #                  roughly when the previous command finished
+#   %~             current directory, with $HOME shown as ~, in bold
 #   %(1j.….)       if there's at least 1 job, background or stopped:
 #                  "jobs: %j"
 #   %(?..…)        if the last command failed: "exit: %?", in red
@@ -80,7 +80,7 @@ dotfiles() {
 #
 # %B/%b turn bold on/off, and %F{color}/%f set/reset the text color.
 # %(X.yes.no) shows yes when X holds and no otherwise.
-PROMPT='%B%F{cyan}%~%f%b at %D{%I:%M %p} %(1j.%F{magenta}jobs: %j%f .)%(?..%F{red}exit: %?%f )
+PROMPT='%D{%I:%M %p} %B%F{cyan}%~%f%b %(1j.%F{magenta}jobs: %j%f .)%(?..%F{red}exit: %?%f )
 %(!.%F{red}#.$)%f '
 
 # Completion settings are documented in "Completion System" in
